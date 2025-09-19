@@ -19,8 +19,9 @@ function App() {
   function isFirebaseError(error: unknown): error is { code: string; message: string } {
     return typeof error === 'object' && error !== null && 'code' in error && 'message' in error;
   }
-
+  // 取引データの状態管理
   const [transaction, setTransaction] = useState<Transaction[]>([]);
+  // 現在の月の状態管理
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
   // 現在の月の取引をフィルタリング
@@ -31,13 +32,13 @@ function App() {
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // Firestoreからデータを取得
         const querySnapshot = await getDocs(collection(db, "Transactions"));
         const transactionData = querySnapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data()
         })) as Transaction[];
         setTransaction(transactionData);
-        console.log(transactionData);
         
       } catch (error) {
         // エラー処理

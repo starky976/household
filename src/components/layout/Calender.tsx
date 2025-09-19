@@ -16,11 +16,7 @@ interface CalenderProps {
 }
 
 const Calender: React.FC<CalenderProps> = ({ monthlyTransactions,setCurrentMonth }) => {
-    const events = [
-        { title: 'Event 2', date: '2025-09-07', income: 5000, expense: 2000, balance: 3000 },
-    ];
     const dailyBalance = dailyFinancialCalculations(monthlyTransactions);
-    console.log(dailyBalance);
 
     // カレンダーイベントの作成
     const createCalendarEvents = (dailyBalance: Record<string, Balance>): CalenderContent[] => {

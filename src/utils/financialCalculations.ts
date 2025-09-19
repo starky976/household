@@ -19,7 +19,6 @@ export function dailyFinancialCalculations(transactions: Transaction[]): { [key:
     return transactions.reduce((acc, transaction) => {
         const day = transaction.date;
         // { "2023-01": { income: 0, expense: 0, balance: 0 } }
-
         if (!acc[day]) {
             acc[day] = { income: 0, expense: 0, balance: 0 };
         }
