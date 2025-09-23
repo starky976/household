@@ -4,15 +4,16 @@ import { Transaction } from '../../types';
 import { financialCalculations } from '../../utils/financialCalculations';
 import { formatAmount } from '../../utils/format';
 
-
 interface DailySummaryProps {
     dailyTransactions: Transaction[];
-    columns: number;
+    // columns: number;
 }
-
-const DailySummary: React.FC<DailySummaryProps> = ({ dailyTransactions, columns }) => {
+const DailySummary: React.FC<DailySummaryProps> = ({ 
+    dailyTransactions,
+    // columns 
+    }) => {
     const { income, expense, balance } = financialCalculations(dailyTransactions);
-    const isThreeColumnsLayout = columns === 3;
+    // const isThreeColumnsLayout = columns === 3;
     return (
         <Box>
             <Grid spacing={2}>

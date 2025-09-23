@@ -5,6 +5,7 @@ import {
   CardActionArea,
   CardContent,
   Drawer,
+  Icon,
   List,
   ListItem,
   Stack,
@@ -16,7 +17,16 @@ import React from "react";
 import NotesIcon from "@mui/icons-material/Notes";
 import AddCircleIcon from "@mui/icons-material/AddCircle";
 import FastfoodIcon from "@mui/icons-material/Fastfood";
-const TransactionMenu = () => {
+import { Transaction } from "../../types";
+import { formatAmount } from "../../utils/format";
+import DailySummary from "./DailySummary";
+import IconComponents from "../common/IconComponents";
+
+interface TransactionMenuProps {
+  dailyTransactions: Transaction[];
+  cureentDay: string;
+}
+const TransactionMenu: React.FC<TransactionMenuProps> = ({ dailyTransactions, cureentDay }) => {
   const menuDrawerWidth = 320;
   return (
     <Drawer
@@ -27,14 +37,15 @@ const TransactionMenu = () => {
           boxSizing: "border-box",
           p: 2,
           top: 64,
-          height: `calc(100% - 64px)`, // AppBarの高さを引いたビューポートの高さ
+          height: `calc(100% - 64px)`,
         },
       }}
       variant={"permanent"}
       anchor={"right"}
     >
       <Stack sx={{ height: "100%" }} spacing={2}>
-        <Typography fontWeight={"fontWeightBold"}>日時： 2023-12-31</Typography>
+        <Typography fontWeight={"fontWeightBold"}>日時： {cureentDay}</Typography>
+        <DailySummary dailyTransactions={dailyTransactions}></DailySummary>
         {/* 内訳タイトル&内訳追加ボタン */}
         <Box
           sx={{
@@ -57,57 +68,60 @@ const TransactionMenu = () => {
         <Box sx={{ flexGrow: 1, overflowY: "auto" }}>
           <List aria-label="取引履歴">
             <Stack spacing={2}>
-              <ListItem disablePadding>
-                <Card
-                  sx={{
-                    width: "100%",
-                    backgroundColor: (theme) =>
-                      theme.palette.expenseColor.light,
-                  }}
-                >
-                  <CardActionArea>
-                    <CardContent>
-                      <Grid
-                        container
-                        spacing={1}
-                        alignItems="center"
-                        wrap="wrap"
-                      >
-                        <Grid >
-                          {/* icon */}
-                          <FastfoodIcon />
+              {/* 取引履歴のリストアイテムの例 */}
+              {dailyTransactions.map((transaction) => (
+                <ListItem disablePadding>
+                  <Card
+                    sx={{
+                      width: "100%",
+                      backgroundColor: (theme) =>
+                        theme.palette.expenseColor.light,
+                    }}
+                  >
+                    <CardActionArea>
+                      <CardContent>
+                        <Grid
+                          container
+                          spacing={1}
+                          alignItems="center"
+                          wrap="wrap"
+                        >
+                          <Grid >
+                            {/* icon */}
+                            {IconComponents[transaction.category]}
+                          </Grid>
+                          <Grid >
+                            <Typography
+                              variant="caption"
+                              display="block"
+                              gutterBottom
+                            >
+                              {transaction.category}
+                            </Typography>
+                          </Grid>
+                          <Grid>
+                            <Typography variant="body2" gutterBottom>
+                              {transaction.content}
+                            </Typography>
+                          </Grid>
+                          <Grid >
+                            <Typography
+                              gutterBottom
+                              textAlign={"right"}
+                              color="text.secondary"
+                              sx={{
+                                wordBreak: "break-all",
+                              }}
+                            >
+                              ¥{formatAmount(transaction.amount)}
+                            </Typography>
+                          </Grid>
                         </Grid>
-                        <Grid >
-                          <Typography
-                            variant="caption"
-                            display="block"
-                            gutterBottom
-                          >
-                            食費
-                          </Typography>
-                        </Grid>
-                        <Grid>
-                          <Typography variant="body2" gutterBottom>
-                            卵
-                          </Typography>
-                        </Grid>
-                        <Grid >
-                          <Typography
-                            gutterBottom
-                            textAlign={"right"}
-                            color="text.secondary"
-                            sx={{
-                              wordBreak: "break-all",
-                            }}
-                          >
-                            ¥300
-                          </Typography>
-                        </Grid>
-                      </Grid>
-                    </CardContent>
-                  </CardActionArea>
-                </Card>
-              </ListItem>
+                      </CardContent>
+                    </CardActionArea>
+                  </Card>
+                </ListItem>
+              ))}
             </Stack>
           </List>
         </Box>

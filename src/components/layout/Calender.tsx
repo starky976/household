@@ -9,13 +9,15 @@ import { dailyFinancialCalculations } from '../../utils/financialCalculations';
 import { Balance, CalenderContent, Transaction } from '../../types';
 import { formatAmount } from '../../utils/format';
 import { set } from 'date-fns';
+import interactionPlugin, { DateClickArg } from '@fullcalendar/interaction';
 
 interface CalenderProps {
     monthlyTransactions: Transaction[],
     setCurrentMonth: React.Dispatch<React.SetStateAction<Date>>,
+    setCurrentDay: React.Dispatch<React.SetStateAction<string>>,
 }
 
-const Calender: React.FC<CalenderProps> = ({ monthlyTransactions,setCurrentMonth }) => {
+const Calender: React.FC<CalenderProps> = ({ monthlyTransactions,setCurrentMonth,setCurrentDay }) => {
     const dailyBalance = dailyFinancialCalculations(monthlyTransactions);
 
     // カレンダーイベントの作成
@@ -48,15 +50,20 @@ const Calender: React.FC<CalenderProps> = ({ monthlyTransactions,setCurrentMonth
             </div>
         );
     };
+    // 日付がクリックされたときに呼ばれる関数
+    const handleDateClick = (dateInfo:DateClickArg) => {
+        setCurrentDay(dateInfo.dateStr);
+    };
     return (
         <FullCalendar
             locale={jaLocale}
-            plugins={[dayGridPlugin]}
+            plugins={[dayGridPlugin, interactionPlugin]}
             initialView="dayGridMonth"
             height="auto"
             events={calendarEvents}
             eventContent={renderEventContent}
             datesSet={handleDateSet}
+            dateClick={handleDateClick}
         />
     );
 };
